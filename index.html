@@ -41,13 +41,12 @@ ul{margin:0 0 12px;padding-left:22px}li{margin-bottom:7px}
 table{border-collapse:collapse;width:100%}td{vertical-align:top;padding:4px 0}
 td:first-child{width:118px;padding-right:14px;color:#555;white-space:nowrap}
 .small{font-size:15px;color:#555}
-.demo{display:grid;grid-template-columns:1fr 1fr;gap:10px 34px;margin-top:16px}
-.scene{width:100%;height:auto}.scene text{font-size:21px;fill:#222}
-label{display:block}input{display:block;width:100%;height:32px;margin:0 0 6px;accent-color:#b8162f}
-.plot{position:relative;height:190px;border-left:1px solid #222;border-bottom:1px solid #222}
-.plot svg{width:100%;height:100%;display:block}
-#dot{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:#c0202f}
-.ax{display:flex;justify-content:space-between;gap:12px;font-size:14px}#res{text-align:right;margin-left:auto}.graph{padding-left:26px}.yl{position:absolute;left:-26px;top:0;height:100%;line-height:22px;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;white-space:nowrap;font-size:14px}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:10px 34px;margin-top:16px;align-items:end}
+.scene,.curve{display:block;width:100%;height:auto}.scene text{font-size:21px;fill:#222}.curve text{font-size:13px;fill:#222}
+label{display:block}input{display:block;width:100%;height:32px;margin:0;accent-color:#b8162f}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:10px}.ctl label{min-width:176px}.ctl input{flex:1 1 200px;width:auto;min-width:0}
+.ctl button{font:inherit;font-size:15px;padding:6px 13px;border:1px solid #b8162f;border-radius:3px;background:#fff;color:#a3122a;cursor:pointer}.ctl button.main{background:#b8162f;color:#fff}.ctl button:hover{background:#a3122a;color:#fff}#smp{min-width:146px}#stop{min-width:68px}
+.vals{display:flex;flex-wrap:wrap;gap:2px 26px;margin:10px 0 8px;font-size:16px}
 .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
 figure{margin:0}figure img{width:100%;height:auto;display:block}figcaption{font-size:14px;line-height:1.35;color:#555;margin-top:4px}
 #publications ul{list-style:none;padding:0}#publications li{position:relative;padding-left:50px;margin-bottom:14px;line-height:1.4}#publications .no{position:absolute;left:0;color:#a3122a}#publications li>a{font-weight:bold;text-decoration:none}#publications li>a:hover{text-decoration:underline}#publications span{display:block;font-size:16px}#publications h3{margin-bottom:8px}
@@ -64,7 +63,7 @@ nav{font-size:15px}nav .in{display:grid;grid-template-columns:repeat(3,auto);gap
 @media(max-width:620px){
 header .in{flex-direction:column;align-items:flex-start;gap:16px}header img{width:130px}h1{font-size:32px}.cols{grid-template-columns:minmax(0,1fr);gap:28px}
 .demo,.figs{grid-template-columns:1fr}.figs img{height:auto}.shots{grid-template-columns:1fr 1fr}
-#demo{padding:16px}
+#demo{padding:16px}.scene text{font-size:23px}.curve text{font-size:15px}.ctl input{flex-basis:100%}
 td{display:block}td:first-child{width:auto;padding-bottom:0}td+td{padding-top:0;padding-bottom:10px}
 }
 </style>
@@ -129,24 +128,29 @@ td{display:block}td:first-child{width:auto;padding-bottom:0}td+td{padding-top:0;
 <h3>Conference papers</h3><ul id="confs"></ul>
 <p class="small">* Corresponding author</p></section>
 
-<section id="demo"><h2>How an SPR sensor works</h2>
-<p>At the resonance angle, p-polarized light excites surface plasmon polaritons at the silver–sample interface, and the reflectance drops to a sharp minimum. A change in the refractive index of the sample shifts this angle, and the sensor measures that shift. Move the sliders to explore the effect.</p>
+<section id="demo"><h2>How an SPR biosensor works</h2>
+<p>At the <b>resonance angle</b>, p-polarized light excites <b>surface plasmon polaritons</b> at the silver–sample interface, and the reflectance drops to a sharp minimum. When ligands on the silver capture biomolecules, the effective refractive index rises and this angle shifts. The sensitivity is S = Δθ/Δn.</p>
 <div class="demo">
-<svg class="scene" viewBox="0 0 600 420" role="img" aria-label="A laser passes through a glass prism and reflects from a thin silver film beneath a liquid sample">
-<path d="M80 60H520V156H80Z" fill="#cfe5ea"/><rect id="glow" x="230" y="146" width="140" height="10" fill="#c0202f"/>
-<path d="M110 172A190 190 0 0 0 490 172Z" fill="#eee" stroke="#777"/><path d="M80 156H520V172H80Z" fill="#999"/>
+<svg class="scene" viewBox="0 0 600 366" role="img" aria-label="Light reflects from a silver film on a glass prism while biomolecules in the liquid above bind to ligands on the silver">
+<rect x="60" y="40" width="480" height="116" fill="#cfe5ea"/><clipPath id="liquid"><rect x="60" y="40" width="480" height="116"/></clipPath>
+<g clip-path="url(#liquid)"><path id="w2" fill="#c0202f" opacity=".25"/><path id="w1" fill="#c0202f" opacity=".6"/><g id="lig" stroke="#1b2a4a" stroke-width="2.6" fill="none" stroke-linecap="round"></g><g id="mol" fill="#d9861a" stroke="#8a4f06"></g></g>
+<path d="M110 172A190 190 0 0 0 490 172Z" fill="#eee" stroke="#777"/><rect x="60" y="156" width="480" height="16" fill="#999"/>
 <g stroke="#c0202f" stroke-width="5"><line id="bi" x2="300" y2="172"/><line id="br" x1="300" y1="172"/></g>
-<path d="M300 172V262" stroke="#555" stroke-dasharray="6 6"/>
-<text x="80" y="48">Liquid sample</text><text x="520" y="48" text-anchor="end">Silver film below it</text>
-<text x="300" y="396" text-anchor="middle">Glass prism</text><text x="4" y="366">Incident light</text><text x="596" y="366" text-anchor="end">Reflected light</text>
+<path d="M66 28V19M66 19L60 11M66 19L72 11" stroke="#1b2a4a" stroke-width="2.6" fill="none"/><text x="80" y="27">Ligand</text>
+<circle cx="180" cy="20" r="7" fill="#d9861a" stroke="#8a4f06"/><text x="194" y="27">Biomolecule</text>
+<path d="M350 28Q361 0 372 28Z" fill="#c0202f" opacity=".7"/><text x="380" y="27">Surface plasmon</text>
+<text x="300" y="246" text-anchor="middle">Glass prism</text><text x="4" y="345">Incident light</text><text x="596" y="345" text-anchor="end">Reflected light</text>
 </svg>
-<div class="graph"><div class="ax"><span id="res"></span></div>
-<div class="plot"><span class="yl">Reflected light (0 to 100%)</span><svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path id="cv" fill="none" stroke="#1b2a4a" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><span id="dot"></span></div>
-<div class="ax"><span>55°</span><span>Angle of incidence</span><span>85°</span></div></div>
-<div><label for="ang">Incident angle: <output id="ao"></output></label><input id="ang" type="range" min="55" max="85" step="0.1" value="64"></div>
-<div><label for="idx">Sample refractive index: <output id="no"></output></label><input id="idx" type="range" min="1.33" max="1.38" step="0.001" value="1.33"></div>
+<svg class="curve" viewBox="0 0 380 240" role="img" aria-label="Reflectance against incident angle: the dashed curve is before binding, the solid curve is now, and the dot is the present angle">
+<path d="M42 26V200H372" stroke="#222" fill="none"/><path id="c0" fill="none" stroke="#777" stroke-width="1.6" stroke-dasharray="5 4"/><path id="c1" fill="none" stroke="#1b2a4a" stroke-width="2.2"/>
+<path id="sh" stroke="#c0202f" stroke-width="2" fill="none"/><text id="dt" y="142" text-anchor="middle" style="fill:#c0202f">Δθ</text><circle id="dot" r="5" fill="#c0202f"/>
+<text x="42" y="16">Reflectance (%)</text><text x="36" y="36" text-anchor="end">100</text><text x="36" y="204" text-anchor="end">0</text>
+<text x="42" y="219">64°</text><text x="372" y="219" text-anchor="end">76°</text><text x="207" y="232" text-anchor="middle">Incident angle</text>
+</svg>
 </div>
-<p class="small">Model: BK7 glass, 50 nm silver, 633 nm light. It illustrates the principle and is not a result from my papers.</p></section>
+<div class="ctl"><label for="ang">Incident angle: <output id="ao"></output></label><input id="ang" type="range" min="64" max="76" step="0.05"><button id="go" type="button">Find resonance</button><button id="smp" type="button" class="main">Add biomolecules</button><button id="stop" type="button">Pause</button></div>
+<div class="vals"><span>Effective index: <b id="mn"></b></span><span>Resonance angle: <b id="mt"></b></span><span>Δθ: <b id="md"></b></span><span>S: <b id="ms"></b></span></div>
+<p class="small">Model: BK7 glass, 50 nm silver, 633 nm light. Binding is simplified and not to scale. This is not a result from my papers.</p></section>
 
 <div id="background"><section id="education"><h2>Education</h2>
 <table>
@@ -247,16 +251,51 @@ function refl(deg,n){
   const g=Math.exp(-2*k[1][1]*k0d),f=2*k[1][0]*k0d,ph=[g*Math.cos(f),g*Math.sin(f)],a=r(0,1),b=mul(r(1,2),ph);
   const t=div(add(a,b),add([1,0],mul(a,b)));return t[0]*t[0]+t[1]*t[1];
 }
-function draw(){
-  const a=+$("ang").value,n=+$("idx").value,R=refl(a,n),q=a*Math.PI/180,L=285,x=L*Math.sin(q),y=172+L*Math.cos(q);
-  let d="",min=2,at=0;
-  for(let i=0;i<=300;i++){const v=refl(55+i/10,n);if(v<min){min=v;at=55+i/10}d+=(i?"L":"M")+i+" "+(100-v*100).toFixed(2)}
-  $("cv").setAttribute("d",d);$("dot").style.left=(a-55)/30*100+"%";$("dot").style.top=100-R*100+"%";
-  $("ao").textContent=a.toFixed(1)+"°";$("no").textContent=n.toFixed(3);$("res").textContent="Resonance angle: "+at.toFixed(1)+"°";
-  $("bi").setAttribute("x1",300-x);$("bi").setAttribute("y1",y);$("br").setAttribute("x2",300+x);$("br").setAttribute("y2",y);
-  $("br").style.opacity=R;$("glow").style.opacity=1-R;
+// SPR biosensor demo. n is the effective index: 1.33 (buffer) plus up to 0.03 as biomolecules bind.
+{
+const X=a=>42+(a-64)*330/12,Y=v=>200-v*170;
+function curve(n){
+  let d="",m=2,at=0;
+  for(let i=0;i<=240;i++){const a=64+i/20,v=refl(a,n);if(v<m){m=v;at=a}d+=(i?"L":"M")+X(a).toFixed(1)+" "+Y(v).toFixed(1)}
+  const p=refl(at-.05,n),q=refl(at,n),r=refl(at+.05,n);return[d,at+.025*(p-r)/(p-2*q+r)];
 }
-$("ang").oninput=$("idx").oninput=draw;draw();
+const n0=1.33,rise=.03,before=curve(n0),t0=before[1],N=16,bound=[],free=[];
+const make=(tag,box,o)=>{const e=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const k in o)e.setAttribute(k,o[k]);$(box).append(e);return e};
+$("c0").setAttribute("d",before[0]);$("ang").value=t0;
+for(let i=0;i<N;i++){const x=150+i*20;make("path","lig",{d:`M${x} 156V146M${x} 146L${x-6} 138M${x} 146L${x+6} 138`});bound.push({c:make("circle","mol",{r:6.5}),x,y:54+i*23%48,rank:(i*5+3)%N,b:0})}
+for(let i=0;i<16;i++)free.push({c:make("circle","mol",{r:6.5}),x:i*173%520,y:50+i*31%66,v:26+i*7%16,p:i*1.9});
+let cov=0,on=false,flow=0,time=0,last=0,seen=true,run=!matchMedia("(prefers-reduced-motion: reduce)").matches,tr=t0,power=1;
+function wave(h,s){let d="M150 156";for(let x=150;x<=450;x+=4)d+="L"+x+" "+(156-h*Math.exp(-(((x-300)/s)**2))*(.5+.5*Math.sin(x/7-time*5))).toFixed(1);return d+"L450 156Z"}
+function read(){
+  const n=n0+rise*cov,c=curve(n),a=+$("ang").value,R=refl(a,n),q=a*Math.PI/180,x=275*Math.sin(q),y=172+275*Math.cos(q);
+  tr=c[1];power=1-R;const s=tr-t0>.4;
+  $("c1").setAttribute("d",c[0]);$("dot").setAttribute("cx",X(a));$("dot").setAttribute("cy",Y(R));
+  $("sh").setAttribute("d",s?`M${X(t0)} 150H${X(tr)}M${X(tr)-5} 146L${X(tr)} 150L${X(tr)-5} 154`:"");$("dt").setAttribute("x",(X(t0)+X(tr))/2);$("dt").style.opacity=tr-t0>1.4?1:0;
+  $("bi").setAttribute("x1",300-x);$("bi").setAttribute("y1",y);$("br").setAttribute("x2",300+x);$("br").setAttribute("y2",y);$("br").style.opacity=Math.max(.06,R);
+  $("ao").textContent=a.toFixed(1)+"°";$("mn").textContent=n.toFixed(3);$("mt").textContent=tr.toFixed(1)+"°";
+  $("md").textContent=Math.max(0,tr-t0).toFixed(1)+"°";$("ms").textContent=n-n0>.003?Math.round((tr-t0)/(n-n0))+"°/RIU":"–";
+}
+function move(){
+  $("w1").setAttribute("d",wave(20*power,75));$("w2").setAttribute("d",wave(40*power,90));
+  for(const o of bound){const e=o.b*o.b*(3-2*o.b);o.c.setAttribute("cx",o.x-70*(1-e));o.c.setAttribute("cy",o.y+(132-o.y)*e);o.c.style.opacity=Math.min(1,o.b*3)}
+  for(const o of free){o.c.setAttribute("cx",40+(o.x+o.v*time)%520);o.c.setAttribute("cy",o.y+4*Math.sin(time*1.4+o.p));o.c.style.opacity=flow*.8}
+}
+function step(dt){
+  const was=cov;time+=dt;cov+=dt*(on?.4*(1-cov)-.05*cov:-.6*cov);if(!on&&cov<.002)cov=0;flow+=dt*((on?1:0)-flow)*1.6;
+  const k=Math.round(cov*N);for(const o of bound){const t=o.rank<k?1:0;o.b+=Math.sign(t-o.b)*Math.min(Math.abs(t-o.b),dt*1.3)}
+  if(Math.abs(cov-was)>1e-6)read();
+}
+function tick(t){if(run&&seen){if(last)step(Math.min(.05,(t-last)/1000));move()}last=t;requestAnimationFrame(tick)}
+// With the animation paused, the buttons jump straight to the finished state
+const settle=()=>{if(!run){for(let i=0;i<240;i++)step(.05);read();move()}};
+const label=()=>{$("stop").textContent=run?"Pause":"Play"};
+$("ang").oninput=()=>{read();move()};
+$("go").onclick=()=>{$("ang").value=tr;read();move()};
+$("smp").onclick=()=>{on=!on;$("smp").textContent=on?"Wash surface":"Add biomolecules";settle()};
+$("stop").onclick=()=>{run=!run;label()};
+if("IntersectionObserver" in window)new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting}).observe($("demo"));
+label();read();move();requestAnimationFrame(tick);
+}
 }
 </script>
 </body>
