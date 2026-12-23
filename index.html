@@ -47,7 +47,7 @@ label{display:block}input{display:block;width:100%;height:32px;margin:0 0 6px;ac
 .plot{position:relative;height:190px;border-left:1px solid #222;border-bottom:1px solid #222}
 .plot svg{width:100%;height:100%;display:block}
 #dot{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:#c0202f}
-.ax{display:flex;justify-content:space-between;font-size:14px}
+.ax{display:flex;justify-content:space-between;gap:12px;font-size:14px}#res{text-align:right}
 .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
 figure{margin:0}figure img{width:100%;height:auto;display:block}figcaption{font-size:14px;line-height:1.35;color:#555;margin-top:4px}
 #publications ul{list-style:none;padding:0}#publications li{position:relative;padding-left:50px;margin-bottom:14px;line-height:1.4}#publications .no{position:absolute;left:0;color:#a3122a}#publications li>a{font-weight:bold;text-decoration:none}#publications li>a:hover{text-decoration:underline}#publications span{display:block;font-size:16px}#publications h3{margin-bottom:8px}
@@ -252,7 +252,7 @@ function draw(){
   let d="",min=2,at=0;
   for(let i=0;i<=300;i++){const v=refl(55+i/10,n);if(v<min){min=v;at=55+i/10}d+=(i?"L":"M")+i+" "+(100-v*100).toFixed(2)}
   $("cv").setAttribute("d",d);$("dot").style.left=(a-55)/30*100+"%";$("dot").style.top=100-R*100+"%";
-  $("ao").textContent=a.toFixed(1)+"°";$("no").textContent=n.toFixed(3);$("res").textContent="Dip at "+at.toFixed(1)+"°";
+  $("ao").textContent=a.toFixed(1)+"°";$("no").textContent=n.toFixed(3);$("res").textContent="Resonance angle: "+at.toFixed(1)+"°";
   $("bi").setAttribute("x1",300-x);$("bi").setAttribute("y1",y);$("br").setAttribute("x2",300+x);$("br").setAttribute("y2",y);
   $("br").style.opacity=R;$("glow").style.opacity=1-R;
 }
